@@ -1,0 +1,4 @@
+Healthcare misinformation spreads rapidly through social media.
+AI systems can help detect false medical claims.
+Fact-checking pipelines improve trustworthiness.
+Hospitals use AI agents for monitoring misinformation trends.
