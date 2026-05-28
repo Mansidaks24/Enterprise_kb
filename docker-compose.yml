@@ -1,8 +1,66 @@
-version: '3'
-
 services:
 
+  # ===================================================
+  # REDIS
+  # ===================================================
+
   redis:
-    image: redis
+
+    image: redis:7-alpine
+
+    container_name: enterprise_redis
+
     ports:
       - "6379:6379"
+
+    restart: always
+
+  # ===================================================
+  # BACKEND API
+  # ===================================================
+
+  backend:
+
+    build:
+      context: ./Backend
+
+    container_name: enterprise_backend
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./Backend:/app
+
+    depends_on:
+      - redis
+
+    restart: always
+
+  # ===================================================
+  # FRONTEND DASHBOARD
+  # ===================================================
+
+  frontend:
+
+    build:
+      context: ./Frontend
+
+    container_name: enterprise_frontend
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      - backend
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./Frontend:/app
+
+    restart: always
